@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<meta name="application-name" content="Akash HemoIntel">
+<meta name="description" content="Personal blood donation intelligence system">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<title>Akash HemoIntel</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08090d;font-family:Arial,sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#loading{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:#f3e9ec;background:#08090d;z-index:2}
+#loading .drop{font-size:42px}#loading small{color:#b8aab0}
+iframe{width:100%;height:100%;border:0;background:#08090d;flex:1}
+#fallback{display:none;position:absolute;z-index:3;bottom:12px;left:12px;right:12px;padding:12px;border-radius:10px;background:#201018;color:white;text-align:center;font-size:13px}
+#fallback a{color:#ff7992}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="loading"><div class="drop">🩸</div><strong>AKASH HEMOINTEL</strong><small>Connecting to your secure Apps Script app…</small></div>
+  <iframe id="mainApp" title="Akash HemoIntel" src="https://script.google.com/macros/s/AKfycbyJBhFty-pAdspnGNFhLuPTDMrmVLxolwsyjvr158EhREUWY7_CtCxPHqG5FdAmWMN3/exec" allow="clipboard-read; clipboard-write"></iframe>
+  <div id="fallback">If the app does not load inside this window, <a href="https://script.google.com/macros/s/AKfycbyJBhFty-pAdspnGNFhLuPTDMrmVLxolwsyjvr158EhREUWY7_CtCxPHqG5FdAmWMN3/exec" target="_blank" rel="noopener">open the original app</a>.</div>
+</div>
+<script>
+const frame=document.getElementById('mainApp');
+frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none';});
+setTimeout(()=>{document.getElementById('fallback').style.display='block';},12000);
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body>
+</html>
