@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akash-hemointel-pwa-v6';
+const CACHE_NAME = 'akash-hemointel-pwa-v7';
 const APP_FILES = [
   './index.html',
   './manifest.webmanifest',
@@ -37,9 +37,20 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    const isNavigation = request.mode === 'navigate' || url.pathname.endsWith('/index.html');
+    if (isNavigation) {
+      try {
+        const fresh = await fetch(request, { cache: 'no-store' });
+        if (fresh && fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (error) {
+        return (await cache.match(request)) ||
+          (await cache.match(new URL('./index.html', self.registration.scope))) ||
+          Response.error();
+      }
+    }
     const cached = await cache.match(request);
     if (cached) return cached;
     try {
@@ -47,9 +58,6 @@ self.addEventListener('fetch', event => {
       if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (error) {
-      if (request.mode === 'navigate') {
-        return (await cache.match(new URL('./index.html', self.registration.scope))) || Response.error();
-      }
       return Response.error();
     }
   })());
