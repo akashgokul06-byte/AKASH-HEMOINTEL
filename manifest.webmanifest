@@ -1,32 +1,20 @@
 {
   "id": "./",
-  "name": "Akash HemoIntel",
-  "short_name": "HemoIntel",
+  "name": "Akash's HemoIntel",
+  "short_name": "Akash HemoIntel",
   "description": "Personal blood donation intelligence system",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#08090d",
-  "theme_color": "#08090d",
+  "background_color": "#060A10",
+  "theme_color": "#0B131E",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
