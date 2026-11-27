@@ -23,20 +23,10 @@ iframe{width:100%;height:100%;border:0;background:#08090d;flex:1}
 <div id="app">
   <div id="loading"><div class="drop">🩸</div><strong>AKASH'S HEMOINTEL</strong><small>Connecting to your secure Apps Script app…</small></div>
   <iframe id="mainApp" title="Akash's HemoIntel" src="https://script.google.com/macros/s/AKfycbyJBhFty-pAdspnGNFhLuPTDMrmVLxolwsyjvr158EhREUWY7_CtCxPHqG5FdAmWMN3/exec" allow="clipboard-read; clipboard-write"></iframe>
-  <div id="fallback">If the app does not load inside this window, <a href="https://script.google.com/macros/s/AKfycbyJBhFty-pAdspnGNFhLuPTDMrmVLxolwsyjvr158EhREUWY7_CtCxPHqG5FdAmWMN3/exec" target="_blank" rel="noopener">open the original app</a>.</div>
 </div>
 <script>
 const frame=document.getElementById('mainApp');
-let appLoaded=false;
-const fallbackTimer=setTimeout(()=>{
-  if(!appLoaded) document.getElementById('fallback').style.display='block';
-},20000);
-frame.addEventListener('load',()=>{
-  appLoaded=true;
-  clearTimeout(fallbackTimer);
-  document.getElementById('loading').style.display='none';
-  document.getElementById('fallback').style.display='none';
-});
+frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none';});
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 </script>
 </body>
