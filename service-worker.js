@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akash-hemointel-pwa-v5';
+const CACHE_NAME = 'akash-hemointel-pwa-v6';
 const APP_FILES = [
   './index.html',
   './manifest.webmanifest',
